@@ -18,6 +18,15 @@ $routes->get('logout', 'AuthController::logout');
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('dashboard', 'DashboardController::index');
 
+    $routes->group('lkps', static function ($routes) {
+        $routes->get('/', 'LkpsController::index');
+        $routes->get('create', 'LkpsController::create');
+        $routes->post('store', 'LkpsController::store');
+        $routes->get('edit/(:num)', 'LkpsController::edit/$1');
+        $routes->post('update/(:num)', 'LkpsController::update/$1');
+        $routes->post('delete/(:num)', 'LkpsController::delete/$1');
+    });
+
     $routes->group('cycles', static function ($routes) {
         $routes->get('/', 'CycleController::index');
         $routes->get('create', 'CycleController::create');
